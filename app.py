@@ -35,4 +35,4 @@ def history():
     search = request.args.get("client", "")
     return {"history": get_client_history(search)}
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host='0.0.0.0', debug=True)
