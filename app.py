@@ -1,6 +1,9 @@
+import os
+from dotenv import load_dotenv
 from flask import Flask, request, jsonify, render_template
 
 from functions import SolarSystem, save_job, get_follow_ups, init_db, get_client_history
+load_dotenv()
 
 app = Flask(__name__)
 app.json.sort_keys = False
@@ -35,4 +38,5 @@ def history():
     search = request.args.get("client", "")
     return {"history": get_client_history(search)}
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', debug=True)
+    debug_mode = os.getenv("DEBUG_MODE", "false") == "true"
+    app.run(host='0.0.0.0', debug=debug_mode)
