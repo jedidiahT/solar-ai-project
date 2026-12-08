@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, Response
 
 from functions import SolarSystem, save_job, get_follow_ups, init_db, get_client_history
 load_dotenv()
@@ -8,6 +8,12 @@ load_dotenv()
 app = Flask(__name__)
 app.json.sort_keys = False
 init_db()
+
+@app.before_request
+def require_password():
+    auth = request.authorization
+    if not auth or auth.password != os.getenv("APP_PASSWORD"):
+        return Response("Login required", 401, {"WWW-Authenticate": 'Basic realm="Solar AI"'})
 
 @app.route("/")
 def home():
